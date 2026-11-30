@@ -11,6 +11,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+### Deprecated
+
+### Removed
+
+### Fixed
+
+### Security
+
+## [2.0.5] - 2026-11-30
+
+### Changed
+
 - The enabled-rule gutter module now owns the default marker factory, its
   product color, and its check mark icon.
 - The enabled-rule gutter reuses the rendered marker DOM of a line when its
@@ -18,17 +30,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   below it, and undo, redo or loading a rule list no longer redraws every
   marker. A marker factory change still redraws every marked line.
 
-### Deprecated
-
-### Removed
-
 ### Fixed
 
 - `Alt+Up` / `Alt+Down` and dragging lines with the mouse now keep the
   enabled-rule markers on their rules instead of leaving them on the line that
   takes the moved rule's place.
-
-### Security
 
 ## [2.0.4] - 2026-11-11
 
@@ -408,7 +414,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - `initEditor()`, `simpleTokenizer()` and `getTokenizer()` methods.
 
-[Unreleased]: https://github.com/AdguardTeam/RulesEditor/compare/v2.0.4...HEAD
+[Unreleased]: https://github.com/AdguardTeam/RulesEditor/compare/v2.0.5...HEAD
+[2.0.5]: https://github.com/AdguardTeam/RulesEditor/compare/v2.0.4...v2.0.5
 [2.0.4]: https://github.com/AdguardTeam/RulesEditor/compare/v2.0.3...v2.0.4
 [2.0.3]: https://github.com/AdguardTeam/RulesEditor/compare/v2.0.3-beta.2...v2.0.3
 [2.0.3-beta.2]: https://github.com/AdguardTeam/RulesEditor/compare/v2.0.3-beta.1...v2.0.3-beta.2
