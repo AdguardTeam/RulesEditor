@@ -8,3 +8,9 @@ minimumReleaseAgeExclude:
 # 1.12.1 that are incompatible with Sciter's JavaScript engine.
 overrides:
   '@adguard/scriptlets': '1.11.27'
+# pnpm 11+ requires every dependency with a build script to be listed
+# explicitly. Both packages work from their prebuilt platform binaries, so
+# their scripts stay disabled as they were under pnpm 10.
+allowBuilds:
+  esbuild: false
+  unrs-resolver: false

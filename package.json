@@ -37,7 +37,7 @@
   },
   "engines": {
     "node": ">=22.23.5",
-    "pnpm": ">=10.33.4 <11"
+    "pnpm": ">=12.26.0 <13"
   },
   "dependencies": {
     "style-mod": "4.1.3",
