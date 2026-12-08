@@ -44,12 +44,13 @@ deployment.
 
 ## CI/CD
 
-| Workflow              | Trigger                                | Purpose                                                                 |
-| --------------------- | -------------------------------------- | ----------------------------------------------------------------------- |
-| `ci.yml`              | PRs and pushes to `master`             | Lint, test, build inside Docker; upload `rules-editor.tgz` artifact     |
-| `prepare-release.yml` | Manual (`workflow_dispatch` with tag)  | Open a release-bump PR that finalizes `CHANGELOG.md`                    |
-| `publish-release.yml` | PR merged to `master` or manual re-run | Tag, build, publish to npm, mirror, create GitHub Release, notify Slack |
-| `mirror.yml`          | Push to `master`                       | Mirror commits to `AdguardTeam/RulesEditor`                             |
+| Workflow                    | Trigger                                | Purpose                                                                                                   |
+| --------------------------- | -------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `ci.yml`                    | PRs and pushes to `master`             | Lint, test, build inside Docker; upload `rules-editor.tgz` artifact                                       |
+| `prepare-release.yml`       | Manual (`workflow_dispatch` with tag)  | Open a release-bump PR that finalizes `CHANGELOG.md`                                                      |
+| `publish-release.yml`       | PR merged to `master` or manual re-run | Tag, build, publish to npm, mirror, create GitHub Release, notify Slack                                   |
+| `mirror.yml`                | Push to `master`                       | Mirror commits to `AdguardTeam/RulesEditor`                                                               |
+| `cleanup-merged-branch.yml` | `pull_request: closed`                 | Delete the merged PR head branch unless it matches the keep-list; `delete_branch_on_merge` stays disabled |
 
 A manual run of `Prepare release` shows the requested tag in the Actions run
 list, for example `Prepare release v3.0.0-beta.0`.
