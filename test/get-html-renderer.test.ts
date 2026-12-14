@@ -2,17 +2,40 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
+import { defaultHighlightStyle } from '@codemirror/language';
 import { beforeEach, expect, test } from 'vitest';
 
 import { renderTokensToHtml } from '../src/highlight/render-html';
+import { tokenTags } from '../src/highlight/token-tags';
 import * as lib from '../src/index';
 import { RegistryManager } from '../src/lib/registry';
+import { Token } from '../src/lib/utils';
 import { getHtmlRenderer } from '../src/tokenizers/get-html-renderer';
 import { getTokenizer } from '../src/tokenizers/tokenizer';
 
 const wasm = readFileSync(
     resolve(__dirname, '../node_modules/vscode-oniguruma/release/onig.wasm'),
 ).buffer;
+
+/**
+ * CSS class that the default highlight style applies to string tokens.
+ */
+const STRING_CLASS = defaultHighlightStyle.style([tokenTags[Token.String]]);
+
+/**
+ * Returns the spans of rendered rule HTML whose text equals `text`.
+ *
+ * @param html Rendered rule HTML.
+ * @param text Exact span text to find.
+ *
+ * @returns The matching spans.
+ */
+const spansWithText = (html: string, text: string): Element[] => {
+    const div = document.createElement('div');
+    div.innerHTML = html;
+    return Array.from(div.querySelectorAll('span'))
+        .filter((span) => span.textContent === text);
+};
 
 beforeEach(() => RegistryManager.resetForTests());
 
@@ -68,4 +91,31 @@ test('public API exposes SearchHighlightOptions as a usable type', () => {
         searchClassName: 'hl',
     };
     expect(search.searchTerm).toBe('x');
+});
+
+test('renderer keeps a double-quoted modifier value with a comma in one string span', async () => {
+    const render = await getHtmlRenderer(wasm);
+    const spans = spansWithText(
+        render('||example.org^$document,reason="Tracker, ads"'),
+        '"Tracker, ads"',
+    );
+    expect(spans).toHaveLength(1);
+    expect(spans[0]?.className).toContain(STRING_CLASS);
+});
+
+test('renderer keeps a double-quoted comma-only modifier value in one string span', async () => {
+    const render = await getHtmlRenderer(wasm);
+    const spans = spansWithText(render('$foo=",",bar'), '","');
+    expect(spans).toHaveLength(1);
+    expect(spans[0]?.className).toContain(STRING_CLASS);
+});
+
+test('renderer keeps a double-quoted modifier value with an escaped quote in one string span', async () => {
+    const render = await getHtmlRenderer(wasm);
+    const spans = spansWithText(
+        render('$foo="a\\"b,c",bar'),
+        '"a\\"b,c"',
+    );
+    expect(spans).toHaveLength(1);
+    expect(spans[0]?.className).toContain(STRING_CLASS);
 });
