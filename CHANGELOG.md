@@ -19,6 +19,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Double-quoted modifier values that contain commas, such as
   `$reason="Tracker, ads"`, are now highlighted as a single string.
+- Trailing whitespace after a modifier now renders as plain text, so a
+  trailing space after `$script` keeps the modifier highlighted.
 
 ### Security
 
