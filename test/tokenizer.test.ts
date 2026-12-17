@@ -89,3 +89,70 @@ test('trailing whitespace after a modifier name is base text', async () => {
         { str: ' ', token: null },
     ]);
 });
+
+test('trailing whitespace ends a header regex modifier', async () => {
+    const tokenize = await getTokenizer(wasm);
+    const rule = '||example.org^$header=X:/a/ ';
+    const tokens = tokenize(rule);
+    expect(tokens.map((t) => t.str).join('')).toBe(rule);
+    expect(tokens).toEqual([
+        { str: '||', token: Token.Keyword },
+        { str: 'example.org', token: null },
+        { str: '^$header', token: Token.Keyword },
+        { str: '=', token: Token.Operator },
+        { str: 'X', token: Token.TagName },
+        { str: ':/', token: null },
+        { str: 'a', token: Token.Regexp },
+        { str: '/ ', token: null },
+    ]);
+});
+
+test('trailing whitespace ends a header literal modifier', async () => {
+    const tokenize = await getTokenizer(wasm);
+    const rule = '||example.org^$header=X ';
+    const tokens = tokenize(rule);
+    expect(tokens.map((t) => t.str).join('')).toBe(rule);
+    expect(tokens).toEqual([
+        { str: '||', token: Token.Keyword },
+        { str: 'example.org', token: null },
+        { str: '^$header', token: Token.Keyword },
+        { str: '=', token: Token.Operator },
+        { str: 'X', token: Token.TagName },
+        { str: ' ', token: null },
+    ]);
+});
+
+test('trailing whitespace ends a replace modifier', async () => {
+    const tokenize = await getTokenizer(wasm);
+    const rule = '||example.org^$replace=/a/b/g ';
+    const tokens = tokenize(rule);
+    expect(tokens.map((t) => t.str).join('')).toBe(rule);
+    expect(tokens).toEqual([
+        { str: '||', token: Token.Keyword },
+        { str: 'example.org', token: null },
+        { str: '^$replace', token: Token.Keyword },
+        { str: '=/', token: Token.Operator },
+        { str: 'a', token: Token.Regexp },
+        { str: '/', token: Token.Operator },
+        { str: 'b', token: Token.String },
+        { str: '/', token: Token.Operator },
+        { str: 'g', token: Token.Keyword },
+        { str: ' ', token: null },
+    ]);
+});
+
+test('trailing whitespace ends a urlskip modifier', async () => {
+    const tokenize = await getTokenizer(wasm);
+    const rule = '||example.org^$urlskip=/a/ ';
+    const tokens = tokenize(rule);
+    expect(tokens.map((t) => t.str).join('')).toBe(rule);
+    expect(tokens).toEqual([
+        { str: '||', token: Token.Keyword },
+        { str: 'example.org', token: null },
+        { str: '^$urlskip', token: Token.Keyword },
+        { str: '=', token: Token.Operator },
+        { str: '/', token: null },
+        { str: 'a', token: Token.Regexp },
+        { str: '/ ', token: null },
+    ]);
+});
