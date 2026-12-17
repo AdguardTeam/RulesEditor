@@ -34,7 +34,7 @@ test('double-quoted modifier value with a comma is one string token', async () =
     expect(tokens.map((t) => t.str).join('')).toBe(rule);
     const value = tokens.filter((t) => t.str === '"Tracker, ads"');
     expect(value).toHaveLength(1);
-    expect(value[0]?.token).toBe('string');
+    expect(value[0]?.token).toBe(Token.String);
 });
 
 test('double-quoted modifier value that is only a comma is one string token', async () => {
@@ -44,7 +44,7 @@ test('double-quoted modifier value that is only a comma is one string token', as
     expect(tokens.map((t) => t.str).join('')).toBe(rule);
     const value = tokens.filter((t) => t.str === '","');
     expect(value).toHaveLength(1);
-    expect(value[0]?.token).toBe('string');
+    expect(value[0]?.token).toBe(Token.String);
 });
 
 test('double-quoted modifier value with an escaped quote is one string token', async () => {
@@ -54,7 +54,7 @@ test('double-quoted modifier value with an escaped quote is one string token', a
     expect(tokens.map((t) => t.str).join('')).toBe(rule);
     const value = tokens.filter((t) => t.str === '"a\\"b,c"');
     expect(value).toHaveLength(1);
-    expect(value[0]?.token).toBe('string');
+    expect(value[0]?.token).toBe(Token.String);
 });
 
 test('trailing whitespace ends a double-quoted modifier value', async () => {
