@@ -8,3 +8,11 @@ minimumReleaseAgeExclude:
 # 1.12.1 that are incompatible with Sciter's JavaScript engine.
 overrides:
   '@adguard/scriptlets': '1.11.27'
+# pnpm 12 enables strictDepBuilds by default: a dependency with an install
+# script that is not listed here fails the install with
+# ERR_PNPM_IGNORED_BUILDS. esbuild and unrs-resolver are the only packages with
+# install scripts in the dependency graph; both work from their prebuilt
+# platform binaries, so their scripts are explicitly denied.
+allowBuilds:
+  esbuild: false
+  unrs-resolver: false

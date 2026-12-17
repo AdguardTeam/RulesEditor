@@ -4,7 +4,7 @@
 
 - Node.js >= 22.23.5 (matches `engines.node` — required by the
   `markdownlint-cli` toolchain via `ini@7.0.0`)
-- pnpm >= 10.33.4 < 11 (matches `engines.pnpm`)
+- pnpm >= 12.26.0 < 13 (matches `engines.pnpm`)
 
 ## Setup
 

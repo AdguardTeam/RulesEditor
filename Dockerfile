@@ -1,18 +1,18 @@
 # Multi-stage Dockerfile for rules-editor
-# Dependencies are cached until package.json/pnpm-lock.yaml change
+# Dependencies are cached until package.json/pnpm-lock.yaml/pnpm-workspace.yaml change
 # Each stage can be built independently via --target
 
-FROM adguard/node-ssh:22.23--0 AS base
+FROM adguard/node-ssh:22.23--1 AS base
 SHELL ["/bin/bash", "-lc"]
 
 WORKDIR /rules-editor
 
 # pnpm store directory — set once here, no need for pnpm config set in every RUN
-ENV npm_config_store_dir=/pnpm-store
+ENV pnpm_config_store_dir=/pnpm-store
 
 # ============================================================================
 # Stage: deps
-# Cached until package.json/pnpm-lock.yaml changes
+# Cached until package.json/pnpm-lock.yaml/pnpm-workspace.yaml changes
 # ============================================================================
 FROM base AS deps
 

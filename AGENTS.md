@@ -87,6 +87,7 @@ filter rules. It provides:
 ├── tsconfig.json                 # Main TypeScript config
 ├── vitest.config.ts              # Vitest config
 ├── package.json                  # Package manifest (no version — changelog-driven)
+├── pnpm-workspace.yaml           # pnpm settings (release age, overrides, allowed builds)
 ├── eslint.config.mjs             # ESLint flat config (airbnb via FlatCompat)
 ├── Dockerfile                    # Multi-stage Docker build
 ├── CHANGELOG.md                  # Version history
