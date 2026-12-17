@@ -17,12 +17,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+### Security
+
+## [2.0.6] - 2026-12-17
+
+### Fixed
+
 - Double-quoted modifier values that contain commas, such as
   `$reason="Tracker, ads"`, are now highlighted as a single string.
 - Trailing whitespace after a modifier now renders as plain text, so a
   trailing space after `$script` keeps the modifier highlighted.
-
-### Security
 
 ## [2.0.5] - 2026-11-30
 
@@ -419,7 +423,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - `initEditor()`, `simpleTokenizer()` and `getTokenizer()` methods.
 
-[Unreleased]: https://github.com/AdguardTeam/RulesEditor/compare/v2.0.5...HEAD
+[Unreleased]: https://github.com/AdguardTeam/RulesEditor/compare/v2.0.6...HEAD
+[2.0.6]: https://github.com/AdguardTeam/RulesEditor/compare/v2.0.5...v2.0.6
 [2.0.5]: https://github.com/AdguardTeam/RulesEditor/compare/v2.0.4...v2.0.5
 [2.0.4]: https://github.com/AdguardTeam/RulesEditor/compare/v2.0.3...v2.0.4
 [2.0.3]: https://github.com/AdguardTeam/RulesEditor/compare/v2.0.3-beta.2...v2.0.3
