@@ -119,3 +119,13 @@ test('renderer keeps a double-quoted modifier value with an escaped quote in one
     expect(spans).toHaveLength(1);
     expect(spans[0]?.className).toContain(STRING_CLASS);
 });
+
+test('renderer keeps a trailing-space double-quoted modifier value in one string span', async () => {
+    const render = await getHtmlRenderer(wasm);
+    const spans = spansWithText(
+        render('||example.com^$document,reason="Tracker, ads" '),
+        '"Tracker, ads"',
+    );
+    expect(spans).toHaveLength(1);
+    expect(spans[0]?.className).toContain(STRING_CLASS);
+});

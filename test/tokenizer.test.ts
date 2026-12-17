@@ -4,6 +4,7 @@ import { resolve } from 'node:path';
 import { beforeEach, expect, test } from 'vitest';
 
 import { RegistryManager } from '../src/lib/registry';
+import { Token } from '../src/lib/utils';
 import { getTokenizer } from '../src/tokenizers/tokenizer';
 
 const wasm = readFileSync(
@@ -54,4 +55,37 @@ test('double-quoted modifier value with an escaped quote is one string token', a
     const value = tokens.filter((t) => t.str === '"a\\"b,c"');
     expect(value).toHaveLength(1);
     expect(value[0]?.token).toBe('string');
+});
+
+test('trailing whitespace ends a double-quoted modifier value', async () => {
+    const tokenize = await getTokenizer(wasm);
+    const rule = '||example.com^$document,reason="Tracker, ads" ';
+    const tokens = tokenize(rule);
+    expect(tokens.map((t) => t.str).join('')).toBe(rule);
+    const value = tokens.filter((t) => t.str === '"Tracker, ads"');
+    expect(value).toHaveLength(1);
+    expect(value[0]?.token).toBe(Token.String);
+    expect(tokens.at(-1)).toEqual({ str: ' ', token: null });
+});
+
+test('trailing whitespace ends a single-quoted modifier value', async () => {
+    const tokenize = await getTokenizer(wasm);
+    const rule = "$document,reason='Tracker, ads' ";
+    const tokens = tokenize(rule);
+    expect(tokens.map((t) => t.str).join('')).toBe(rule);
+    const value = tokens.filter((t) => t.str === "'Tracker, ads'");
+    expect(value).toHaveLength(1);
+    expect(value[0]?.token).toBe(Token.String);
+    expect(tokens.at(-1)).toEqual({ str: ' ', token: null });
+});
+
+test('trailing whitespace after a modifier name is base text', async () => {
+    const tokenize = await getTokenizer(wasm);
+    const rule = '$script ';
+    const tokens = tokenize(rule);
+    expect(tokens.map((t) => t.str).join('')).toBe(rule);
+    expect(tokens).toEqual([
+        { str: '$script', token: Token.Keyword },
+        { str: ' ', token: null },
+    ]);
 });
