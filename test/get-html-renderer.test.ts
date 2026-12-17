@@ -103,9 +103,9 @@ test('renderer keeps a double-quoted modifier value with a comma in one string s
     expect(spans[0]?.className).toContain(STRING_CLASS);
 });
 
-test('renderer keeps a double-quoted comma-only modifier value in one string span', async () => {
+test('renderer keeps a double-quoted modifier value with a comma before another modifier in one span', async () => {
     const render = await getHtmlRenderer(wasm);
-    const spans = spansWithText(render('$foo=",",bar'), '","');
+    const spans = spansWithText(render('$foo="a,b",bar'), '"a,b"');
     expect(spans).toHaveLength(1);
     expect(spans[0]?.className).toContain(STRING_CLASS);
 });

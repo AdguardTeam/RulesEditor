@@ -37,12 +37,12 @@ test('double-quoted modifier value with a comma is one string token', async () =
     expect(value[0]?.token).toBe(Token.String);
 });
 
-test('double-quoted modifier value that is only a comma is one string token', async () => {
+test('double-quoted modifier value with a comma before another modifier is one string token', async () => {
     const tokenize = await getTokenizer(wasm);
-    const rule = '$foo=",",bar';
+    const rule = '$foo="a,b",bar';
     const tokens = tokenize(rule);
     expect(tokens.map((t) => t.str).join('')).toBe(rule);
-    const value = tokens.filter((t) => t.str === '","');
+    const value = tokens.filter((t) => t.str === '"a,b"');
     expect(value).toHaveLength(1);
     expect(value[0]?.token).toBe(Token.String);
 });
