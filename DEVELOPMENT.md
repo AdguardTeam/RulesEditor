@@ -116,8 +116,8 @@ finalization in release PRs, which has no ticket number) use a
 [Conventional Commits]: https://www.conventionalcommits.org/en/v1.0.0/
 
 Ticket references belong in the commit message; the rules for code
-comments are defined in the Code Quality guidelines of
-[AGENTS.md](AGENTS.md).
+comments and `CHANGELOG.md` entries are defined in the Code Quality and
+Contribution Instructions guidelines of [AGENTS.md](AGENTS.md).
 
 ## Project Structure
 

@@ -18,8 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Double-quoted modifier values that contain commas, such as
-  `$reason="Tracker, ads"`, are now highlighted as a single string
-  (AG-63639).
+  `$reason="Tracker, ads"`, are now highlighted as a single string.
 
 ### Security
 
@@ -247,7 +246,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Redo via `Ctrl+Shift+Z` (`Cmd+Shift+Z` on macOS) now works on every
   platform; previously `historyKeymap` left the shortcut unbound on
-  Windows, so the redo hotkey did nothing there (AG-58535).
+  Windows, so the redo hotkey did nothing there.
 
 ## [2.0.1] - 2026-08-19
 
